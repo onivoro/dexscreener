@@ -6,7 +6,9 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/main.js",
-    "start:dev": "ts-node src/main.ts"
+    "start:dev": "ts-node src/main.ts",
+    "claude:http": "claude mcp add my-mcp-server --transport http http://localhost:3000/mcp",
+    "claude:stdio": "claude mcp add my-mcp-server --transport stdio -- node /Users/leenorris/github.com/onivoro/mcp-test/my-mcp-server/dist/main.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",

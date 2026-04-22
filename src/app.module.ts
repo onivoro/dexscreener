@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { McpHttpModule } from '@onivoro/server-mcp';
+import { McpStdioModule } from '@onivoro/server-mcp';
 import { DexScreenerApiService } from './dex-screener-api.service';
 import { TokenProfilesToolService } from './tools/token-profiles.tool';
 import { CommunityTakeoversToolService } from './tools/community-takeovers.tool';
@@ -14,7 +14,7 @@ import { MetasToolService } from './tools/metas.tool';
 
 @Module({
   imports: [
-    McpHttpModule.registerAndServeHttp({
+    McpStdioModule.registerAndServeStdio({
       metadata: { name: 'my-mcp-server', version: '0.0.1' },
     }),
   ],
