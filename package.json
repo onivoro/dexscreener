@@ -1,14 +1,15 @@
 {
-  "name": "my-mcp-server",
+  "name": "dexscreener",
   "version": "0.0.1",
   "private": true,
   "type": "commonjs",
   "scripts": {
     "build": "tsc",
+    "prepare": "npm run build",
     "start": "node dist/main.js",
     "start:dev": "ts-node src/main.ts",
-    "claude:http": "claude mcp add my-mcp-server --transport http http://localhost:3000/mcp",
-    "claude:stdio": "claude mcp add my-mcp-server --transport stdio -- node /Users/leenorris/github.com/onivoro/mcp-test/my-mcp-server/dist/main.js"
+    "claude:http": "claude mcp add dexscreener --transport http http://localhost:3000/mcp",
+    "claude:stdio": "claude mcp add dexscreener --transport stdio -- node /Users/leenorris/github.com/onivoro/mcp-test/dexscreener/dist/main.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.28.0",

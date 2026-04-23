@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "dexscreener": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/dist/main.js"]
+    }
+  }
+}

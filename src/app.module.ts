@@ -15,7 +15,7 @@ import { MetasToolService } from './tools/metas.tool';
 @Module({
   imports: [
     McpStdioModule.registerAndServeStdio({
-      metadata: { name: 'my-mcp-server', version: '0.0.1' },
+      metadata: { name: 'dexscreener', version: '0.0.1' },
     }),
   ],
   providers: [
