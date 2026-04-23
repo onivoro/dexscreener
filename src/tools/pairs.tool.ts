@@ -12,11 +12,7 @@ const pairsSchema = z.object({
 export class PairsToolService {
   constructor(private readonly api: DexScreenerApiService) {}
 
-  @McpTool(
-    'get_pairs_by_chain_and_pair_address',
-    'Get one or multiple pairs by chain and pair address from DEX Screener (rate-limit 300 requests per minute)',
-    pairsSchema,
-  )
+  @McpTool({ name: 'get_pairs_by_chain_and_pair_address', description: 'Get one or multiple pairs by chain and pair address from DEX Screener (rate-limit 300 requests per minute)', schema: pairsSchema })
   getPairs({ chainId, pairId }: z.infer<typeof pairsSchema>) {
     return this.api.get(`/latest/dex/pairs/${encodeURIComponent(chainId)}/${encodeURIComponent(pairId)}`);
   }

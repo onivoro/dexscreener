@@ -11,11 +11,7 @@ const searchSchema = z.object({
 export class SearchToolService {
   constructor(private readonly api: DexScreenerApiService) {}
 
-  @McpTool(
-    'search_pairs',
-    'Search for pairs matching a query on DEX Screener (rate-limit 300 requests per minute)',
-    searchSchema,
-  )
+  @McpTool({ name: 'search_pairs', description: 'Search for pairs matching a query on DEX Screener (rate-limit 300 requests per minute)', schema: searchSchema })
   search({ q }: z.infer<typeof searchSchema>) {
     return this.api.get(`/latest/dex/search?q=${encodeURIComponent(q)}`);
   }

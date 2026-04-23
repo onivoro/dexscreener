@@ -6,7 +6,7 @@ import { DexScreenerApiService } from '../dex-screener-api.service';
 export class CommunityTakeoversToolService {
   constructor(private readonly api: DexScreenerApiService) {}
 
-  @McpTool('get_latest_community_takeovers', 'Get the latest token community takeovers from DEX Screener (rate-limit 60 requests per minute)')
+  @McpTool({ name: 'get_latest_community_takeovers', description: 'Get the latest token community takeovers from DEX Screener (rate-limit 60 requests per minute)' })
   getLatest() {
     return this.api.get('/community-takeovers/latest/v1');
   }

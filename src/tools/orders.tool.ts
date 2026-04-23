@@ -12,11 +12,7 @@ const ordersSchema = z.object({
 export class OrdersToolService {
   constructor(private readonly api: DexScreenerApiService) {}
 
-  @McpTool(
-    'get_orders_for_token',
-    'Check orders paid for a token on DEX Screener (rate-limit 60 requests per minute)',
-    ordersSchema,
-  )
+  @McpTool({ name: 'get_orders_for_token', description: 'Check orders paid for a token on DEX Screener (rate-limit 60 requests per minute)', schema: ordersSchema })
   getOrders({ chainId, tokenAddress }: z.infer<typeof ordersSchema>) {
     return this.api.get(`/orders/v1/${encodeURIComponent(chainId)}/${encodeURIComponent(tokenAddress)}`);
   }
